@@ -1,0 +1,17 @@
+[package]
+name = "sqisign2d-theta"
+version = "0.1.0"
+edition = "2021"
+authors = ["Timofei Timoshkin"]
+description = "Zero-dependency, strictly constant-time no_std Rust level-2 theta (2,2)-isogeny engine for NIST SQIsign Round 2 (p248_5) and Round 3 (p324_3), paired with standalone Lean 4.36 formal proofs."
+license = "MIT OR Apache-2.0"
+
+[features]
+default = ["std"]
+std = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
